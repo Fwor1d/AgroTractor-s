@@ -52,7 +52,7 @@ Copy-Item backend/.env.example backend/.env
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
 .\.venv\Scripts\python.exe backend/manage.py migrate
 .\.venv\Scripts\python.exe backend/manage.py seed_demo
-.\.venv\Scripts\python.exe backend/manage.py runserver 127.0.0.1:8000
+.\.venv\Scripts\python.exe backend/manage.py runserver 127.0.0.1:8001
 ```
 
 **Linux и macOS:**
@@ -63,7 +63,7 @@ cp backend/.env.example backend/.env
 .venv/bin/python -m pip install -r backend/requirements.txt
 .venv/bin/python backend/manage.py migrate
 .venv/bin/python backend/manage.py seed_demo
-.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
+.venv/bin/python backend/manage.py runserver 127.0.0.1:8001
 ```
 
 Во втором терминале:
@@ -74,7 +74,7 @@ npm ci
 npm run dev
 ```
 
-Если PowerShell блокирует сценарий `npm.ps1`, используйте `npm.cmd ci` и `npm.cmd run dev`. Интерфейс доступен по адресу [127.0.0.1:5173](http://127.0.0.1:5173), API — по [127.0.0.1:8000/api/session/](http://127.0.0.1:8000/api/session/), административная панель — по [127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/). Для админки можно создать отдельного администратора командой `python backend/manage.py createsuperuser` из активного окружения. Запросы React идут через прокси Vite на тот же сервер.
+Если PowerShell блокирует сценарий `npm.ps1`, используйте `npm.cmd ci` и `npm.cmd run dev`. Интерфейс доступен по адресу [127.0.0.1:5173](http://127.0.0.1:5173), API — по [127.0.0.1:8001/api/session/](http://127.0.0.1:8001/api/session/), административная панель — по [127.0.0.1:8001/admin/](http://127.0.0.1:8001/admin/). Для админки можно создать отдельного администратора командой `python backend/manage.py createsuperuser` из активного окружения. Запросы React идут через прокси Vite на тот же сервер. Если нужен другой порт backend, задайте Node-процессу переменную `AGRO_API_TARGET`, например `http://127.0.0.1:8002`, и запустите Django на этом порту.
 
 Команда `seed_demo` печатает случайные пароли для **agro_demo_manager** (диспетчер) и **agro_demo_observer** (наблюдатель), а также ключи демонстрационных датчиков. Сохраните вывод локально. Если пароль потерян, вызовите `seed_demo --reset-demo-passwords`. Команда не перезаписывает существующие карточки и показания. Если демо запускалось более 24 часов назад, отправьте свежий сигнал по [инструкции демонстрации](docs/demo.md).
 

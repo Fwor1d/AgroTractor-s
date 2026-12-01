@@ -4,7 +4,12 @@ import os
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
 
 
 def main():
@@ -13,7 +18,7 @@ def main():
     parser.add_argument("state", choices=["idle", "working"])
     parser.add_argument("fuel_percent", type=int)
     parser.add_argument("fuel_quality", choices=["ok", "old", "unknown"])
-    parser.add_argument("--base-url", default="http://127.0.0.1:8000")
+    parser.add_argument("--base-url", default="http://127.0.0.1:8001")
     parser.add_argument("--recorded-at", help="ISO 8601 с часовым поясом (по умолчанию текущее время).")
     args = parser.parse_args()
     key = os.getenv("AGRO_TRACKER_KEY")
@@ -37,7 +42,7 @@ def main():
         headers={"X-Tracker-Key": key, "Content-Type": "application/json"},
     )
     try:
-        with urlopen(request, timeout=10) as response:
+        with build_opener(NoRedirect()).open(request, timeout=10) as response:
             print(f"HTTP {response.status}\n{response.read().decode()}")
     except HTTPError as error:
         print(f"HTTP {error.code}\n{error.read().decode()}")

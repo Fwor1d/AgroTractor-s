@@ -71,7 +71,7 @@ function Status({ unit }) {
   return <span className={'status ' + state}><i aria-hidden="true" />{stateNames[state]}</span>;
 }
 
-function FleetList({ stats, catalog, busy, error, filters, setFilters, onOpen, onCreate, manager }) {
+function FleetList({ stats, catalog, busy, error, filters, setFilters, onOpen, onCreate, onRefresh, manager }) {
   function change(event) {
     const { name, value } = event.target;
     setFilters({ ...filters, [name]: value, page: 1 });
@@ -79,7 +79,10 @@ function FleetList({ stats, catalog, busy, error, filters, setFilters, onOpen, o
   return <>
     <div className="page-heading">
       <div><h1>Парк техники</h1><p className="muted">Текущее состояние машин и причины простоя</p></div>
-      {manager && <button className="primary" onClick={onCreate}>Добавить машину</button>}
+      <div className="button-row">
+        <button onClick={onRefresh}>Обновить</button>
+        {manager && <button className="primary" onClick={onCreate}>Добавить машину</button>}
+      </div>
     </div>
     <div className="metrics" aria-label="Сводка по парку">
       {[['total', 'Всего машин'], ['working', 'В работе'], ['idle', 'Простаивает'], ['stale', 'Нет свежих данных']].map(([key, label]) =>
@@ -125,7 +128,7 @@ function History({ id, type, refresh }) {
   const [state, setState] = useState({ loading: true, data: null, error: '' });
   useEffect(() => {
     const abort = new AbortController();
-    setState({ loading: true, data: null, error: '' });
+    setState((previous) => ({ loading: !previous.data, data: previous.data, error: '' }));
     api('/machines/' + id + '/' + type + '/?page=' + page, { signal: abort.signal })
       .then((data) => setState({ loading: false, data, error: '' }))
       .catch((error) => {
@@ -286,6 +289,19 @@ function Fleet({ user, onExit }) {
   const reload = () => setRefresh((value) => value + 1);
 
   useEffect(() => {
+    if (edit) return;
+    const updateIfVisible = () => {
+      if (document.visibilityState === 'visible') setRefresh((value) => value + 1);
+    };
+    const timer = setInterval(updateIfVisible, 30000);
+    document.addEventListener('visibilitychange', updateIfVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', updateIfVisible);
+    };
+  }, [edit]);
+
+  useEffect(() => {
     if (selection || edit) return;
     const abort = new AbortController();
     setListBusy(true);
@@ -346,7 +362,7 @@ function Fleet({ user, onExit }) {
         : selection ? <MachineDetails key={selection} unit={unit} error={detailError} onBack={() => open(null)}
           onEdit={() => setEdit(true)} onRefresh={reload} manager={manager} refresh={refresh} />
         : <FleetList stats={stats} catalog={catalog} busy={listBusy} error={listError} filters={filters}
-          setFilters={setFilters} onOpen={open} onCreate={() => setEdit(true)} manager={manager} />}
+          setFilters={setFilters} onOpen={open} onRefresh={reload} onCreate={() => setEdit(true)} manager={manager} />}
     </main>
   </>;
 }
