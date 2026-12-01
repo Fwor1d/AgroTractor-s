@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="655" viewBox="0 0 1240 655" role="img">
+<title>ER-01. Логическая модель данных</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#466658"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7f1"/>
+<g font-family="Arial, sans-serif" fill="#263b30">
+<text x="620.0" y="36" text-anchor="middle" font-size="23" font-weight="700"><tspan x="620.0" dy="0">ER-01. Логическая модель данных</tspan></text>
+<rect x="48" y="91" width="307" height="151" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<rect x="48" y="91" width="307" height="38" rx="8" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="62" y="116" text-anchor="start" font-size="17" font-weight="700"><tspan x="62" dy="0">Machine</tspan></text>
+<text x="62" y="151" text-anchor="start" font-size="14" font-weight="400"><tspan x="62" dy="0">PK id</tspan><tspan x="62" dy="18">UQ inventory_code • name</tspan><tspan x="62" dy="18">kind, manufactured_year</tspan><tspan x="62" dy="18">next_diagnostic_on, notes</tspan></text>
+<rect x="466" y="91" width="307" height="151" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<rect x="466" y="91" width="307" height="38" rx="8" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="480" y="116" text-anchor="start" font-size="17" font-weight="700"><tspan x="480" dy="0">Tracker</tspan></text>
+<text x="480" y="151" text-anchor="start" font-size="14" font-weight="400"><tspan x="480" dy="0">PK id</tspan><tspan x="480" dy="18">FK UQ machine_id</tspan><tspan x="480" dy="18">UQ serial</tspan><tspan x="480" dy="18">key_hash</tspan></text>
+<rect x="885" y="91" width="307" height="151" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<rect x="885" y="91" width="307" height="38" rx="8" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="899" y="116" text-anchor="start" font-size="17" font-weight="700"><tspan x="899" dy="0">TelemetrySample</tspan></text>
+<text x="899" y="151" text-anchor="start" font-size="14" font-weight="400"><tspan x="899" dy="0">PK id</tspan><tspan x="899" dy="18">FK tracker_id</tspan><tspan x="899" dy="18">recorded_at, state</tspan><tspan x="899" dy="18">fuel_percent, fuel_quality</tspan></text>
+<rect x="48" y="402" width="307" height="151" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<rect x="48" y="402" width="307" height="38" rx="8" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="62" y="427" text-anchor="start" font-size="17" font-weight="700"><tspan x="62" dy="0">Downtime</tspan></text>
+<text x="62" y="462" text-anchor="start" font-size="14" font-weight="400"><tspan x="62" dy="0">PK id</tspan><tspan x="62" dy="18">FK machine_id</tspan><tspan x="62" dy="18">started_at</tspan><tspan x="62" dy="18">ended_at (NULL разрешён)</tspan></text>
+<rect x="466" y="402" width="307" height="151" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<rect x="466" y="402" width="307" height="38" rx="8" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="480" y="427" text-anchor="start" font-size="17" font-weight="700"><tspan x="480" dy="0">OperationDecision</tspan></text>
+<text x="480" y="462" text-anchor="start" font-size="14" font-weight="400"><tspan x="480" dy="0">PK id</tspan><tspan x="480" dy="18">FK machine_id, decided_by_id</tspan><tspan x="480" dy="18">FK based_on_id (NULL разрешён)</tspan><tspan x="480" dy="18">action, reason, comment, created_at</tspan></text>
+<rect x="885" y="402" width="307" height="151" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<rect x="885" y="402" width="307" height="38" rx="8" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="899" y="427" text-anchor="start" font-size="17" font-weight="700"><tspan x="899" dy="0">User (Django)</tspan></text>
+<text x="899" y="462" text-anchor="start" font-size="14" font-weight="400"><tspan x="899" dy="0">PK id</tspan><tspan x="899" dy="18">UQ username</tspan><tspan x="899" dy="18">password (хеш), is_active</tspan><tspan x="899" dy="18">группы доступа во встроенной модели</tspan></text>
+<polyline points="355,167 466,167" fill="none" stroke="#466658" stroke-width="1.7"/>
+<text x="370" y="157" text-anchor="middle" font-size="13" font-weight="700"><tspan x="370" dy="0">1</tspan></text>
+<text x="449" y="157" text-anchor="middle" font-size="13" font-weight="700"><tspan x="449" dy="0">0..1</tspan></text>
+<polyline points="773,167 885,167" fill="none" stroke="#466658" stroke-width="1.7"/>
+<text x="791" y="157" text-anchor="middle" font-size="13" font-weight="700"><tspan x="791" dy="0">1</tspan></text>
+<text x="868" y="157" text-anchor="middle" font-size="13" font-weight="700"><tspan x="868" dy="0">0..N</tspan></text>
+<polyline points="200,242 200,402" fill="none" stroke="#466658" stroke-width="1.7"/>
+<text x="218" y="263" text-anchor="middle" font-size="13" font-weight="700"><tspan x="218" dy="0">1</tspan></text>
+<text x="226" y="390" text-anchor="middle" font-size="13" font-weight="700"><tspan x="226" dy="0">0..N</tspan></text>
+<polyline points="355,225 399,225 399,376 568,376 568,402" fill="none" stroke="#466658" stroke-width="1.7"/>
+<text x="371" y="215" text-anchor="middle" font-size="13" font-weight="700"><tspan x="371" dy="0">1</tspan></text>
+<text x="599" y="390" text-anchor="middle" font-size="13" font-weight="700"><tspan x="599" dy="0">0..N</tspan></text>
+<polyline points="1038,242 1038,326 654,326 654,402" fill="none" stroke="#466658" stroke-width="1.7"/>
+<text x="1065" y="264" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1065" dy="0">0..1</tspan></text>
+<text x="687" y="390" text-anchor="middle" font-size="13" font-weight="700"><tspan x="687" dy="0">0..N</tspan></text>
+<polyline points="773,485 885,485" fill="none" stroke="#466658" stroke-width="1.7"/>
+<text x="796" y="475" text-anchor="middle" font-size="13" font-weight="700"><tspan x="796" dy="0">0..N</tspan></text>
+<text x="868" y="475" text-anchor="middle" font-size="13" font-weight="700"><tspan x="868" dy="0">1</tspan></text>
+<text x="620" y="606" text-anchor="middle" font-size="15" font-weight="400"><tspan x="620" dy="0">PK — первичный ключ · FK — внешний ключ · UQ — уникальное поле · 0..N — ноль или много записей</tspan></text>
+</g>
+</svg>

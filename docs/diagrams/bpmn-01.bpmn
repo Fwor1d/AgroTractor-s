@@ -1,0 +1,293 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_Agro" targetNamespace="urn:agrotractors:bpmn">
+  <bpmn:process id="Process_Fleet" name="BPMN-01. Оценка машины и фиксация решения" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Fleet">
+      <bpmn:lane id="Lane_0" name="Диспетчер">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Skip</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Submit</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Система">
+        <bpmn:flowNodeRef>Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fresh</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Calc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Verify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Recheck</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Changed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Conflict</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Stale</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Done</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Нужна оценка машины">
+      <bpmn:outgoing>F_Start_Open</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Open" name="Открыть карточку">
+      <bpmn:incoming>F_Start_Open</bpmn:incoming>
+      <bpmn:outgoing>F_Open_Check</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Check" name="Проверить показание">
+      <bpmn:incoming>F_Open_Check</bpmn:incoming>
+      <bpmn:outgoing>F_Check_Fresh</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Fresh" name="Сигнал свежий?" default="F_Fresh_Verify">
+      <bpmn:incoming>F_Check_Fresh</bpmn:incoming>
+      <bpmn:outgoing>F_Fresh_Calc</bpmn:outgoing>
+      <bpmn:outgoing>F_Fresh_Verify</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Calc" name="Рассчитать рекомендацию">
+      <bpmn:incoming>F_Fresh_Calc</bpmn:incoming>
+      <bpmn:outgoing>F_Calc_Merge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Verify" name="Предложить проверить данные">
+      <bpmn:incoming>F_Fresh_Verify</bpmn:incoming>
+      <bpmn:outgoing>F_Verify_Merge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Merge" name="">
+      <bpmn:incoming>F_Calc_Merge</bpmn:incoming>
+      <bpmn:incoming>F_Verify_Merge</bpmn:incoming>
+      <bpmn:outgoing>F_Merge_Review</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Review" name="Рассмотреть рекомендацию">
+      <bpmn:incoming>F_Merge_Review</bpmn:incoming>
+      <bpmn:outgoing>F_Review_Confirm</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Confirm" name="Подтвердить?" default="F_Confirm_Skip">
+      <bpmn:incoming>F_Review_Confirm</bpmn:incoming>
+      <bpmn:outgoing>F_Confirm_Skip</bpmn:outgoing>
+      <bpmn:outgoing>F_Confirm_Submit</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Skip" name="Без записи">
+      <bpmn:incoming>F_Confirm_Skip</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Submit" name="Подтвердить решение">
+      <bpmn:incoming>F_Confirm_Submit</bpmn:incoming>
+      <bpmn:outgoing>F_Submit_Recheck</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Recheck" name="Перепроверить основание">
+      <bpmn:incoming>F_Submit_Recheck</bpmn:incoming>
+      <bpmn:outgoing>F_Recheck_Changed</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Changed" name="Данные прежние?" default="F_Changed_Conflict">
+      <bpmn:incoming>F_Recheck_Changed</bpmn:incoming>
+      <bpmn:outgoing>F_Changed_Save</bpmn:outgoing>
+      <bpmn:outgoing>F_Changed_Conflict</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Conflict" name="Сообщить об изменениях">
+      <bpmn:incoming>F_Changed_Conflict</bpmn:incoming>
+      <bpmn:outgoing>F_Conflict_Stale</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Save" name="Записать решение">
+      <bpmn:incoming>F_Changed_Save</bpmn:incoming>
+      <bpmn:outgoing>F_Save_Done</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Stale" name="Нужна новая оценка">
+      <bpmn:incoming>F_Conflict_Stale</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="Done" name="Решение записано">
+      <bpmn:incoming>F_Save_Done</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_Start_Open" sourceRef="Start" targetRef="Open" name="" />
+    <bpmn:sequenceFlow id="F_Open_Check" sourceRef="Open" targetRef="Check" name="" />
+    <bpmn:sequenceFlow id="F_Check_Fresh" sourceRef="Check" targetRef="Fresh" name="" />
+    <bpmn:sequenceFlow id="F_Fresh_Calc" sourceRef="Fresh" targetRef="Calc" name="Да" />
+    <bpmn:sequenceFlow id="F_Fresh_Verify" sourceRef="Fresh" targetRef="Verify" name="Нет" />
+    <bpmn:sequenceFlow id="F_Calc_Merge" sourceRef="Calc" targetRef="Merge" name="" />
+    <bpmn:sequenceFlow id="F_Verify_Merge" sourceRef="Verify" targetRef="Merge" name="" />
+    <bpmn:sequenceFlow id="F_Merge_Review" sourceRef="Merge" targetRef="Review" name="" />
+    <bpmn:sequenceFlow id="F_Review_Confirm" sourceRef="Review" targetRef="Confirm" name="" />
+    <bpmn:sequenceFlow id="F_Confirm_Skip" sourceRef="Confirm" targetRef="Skip" name="Нет" />
+    <bpmn:sequenceFlow id="F_Confirm_Submit" sourceRef="Confirm" targetRef="Submit" name="Да" />
+    <bpmn:sequenceFlow id="F_Submit_Recheck" sourceRef="Submit" targetRef="Recheck" name="" />
+    <bpmn:sequenceFlow id="F_Recheck_Changed" sourceRef="Recheck" targetRef="Changed" name="" />
+    <bpmn:sequenceFlow id="F_Changed_Save" sourceRef="Changed" targetRef="Save" name="Да" />
+    <bpmn:sequenceFlow id="F_Changed_Conflict" sourceRef="Changed" targetRef="Conflict" name="Нет" />
+    <bpmn:sequenceFlow id="F_Conflict_Stale" sourceRef="Conflict" targetRef="Stale" name="" />
+    <bpmn:sequenceFlow id="F_Save_Done" sourceRef="Save" targetRef="Done" name="" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Fleet">
+    <bpmndi:BPMNPlane id="Plane_Fleet" bpmnElement="Process_Fleet">
+      <bpmndi:BPMNShape id="Shape_Lane_0" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="38" y="68" width="1460" height="227" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_1" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="38" y="295" width="1460" height="281" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start">
+        <dc:Bounds x="114" y="139" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="83.0" y="176" width="96" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open" bpmnElement="Open">
+        <dc:Bounds x="200" y="117" width="132" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Check" bpmnElement="Check">
+        <dc:Bounds x="352" y="372" width="134" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Fresh" bpmnElement="Fresh">
+        <dc:Bounds x="520" y="387" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="496.0" y="359" width="96" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Calc" bpmnElement="Calc">
+        <dc:Bounds x="633" y="296" width="146" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Verify" bpmnElement="Verify">
+        <dc:Bounds x="633" y="461" width="146" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Merge" bpmnElement="Merge">
+        <dc:Bounds x="827" y="387" width="48" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Review" bpmnElement="Review">
+        <dc:Bounds x="803" y="117" width="146" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Confirm" bpmnElement="Confirm">
+        <dc:Bounds x="991" y="132" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="967.0" y="104" width="96" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Skip" bpmnElement="Skip">
+        <dc:Bounds x="1110" y="139" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1079.0" y="176" width="96" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Submit" bpmnElement="Submit">
+        <dc:Bounds x="1012" y="217" width="132" height="73" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Recheck" bpmnElement="Recheck">
+        <dc:Bounds x="981" y="373" width="140" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Changed" bpmnElement="Changed">
+        <dc:Bounds x="1166" y="387" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1142.0" y="359" width="96" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Conflict" bpmnElement="Conflict">
+        <dc:Bounds x="1237" y="461" width="145" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Save" bpmnElement="Save">
+        <dc:Bounds x="1237" y="296" width="145" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Stale" bpmnElement="Stale">
+        <dc:Bounds x="1432" y="483" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1401.0" y="520" width="96" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Done" bpmnElement="Done">
+        <dc:Bounds x="1432" y="318" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1401.0" y="355" width="96" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F_Start_Open" bpmnElement="F_Start_Open">
+        <di:waypoint x="148" y="156" />
+        <di:waypoint x="200" y="156" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Open_Check" bpmnElement="F_Open_Check">
+        <di:waypoint x="332" y="156" />
+        <di:waypoint x="419" y="156" />
+        <di:waypoint x="419" y="372" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Check_Fresh" bpmnElement="F_Check_Fresh">
+        <di:waypoint x="486" y="411" />
+        <di:waypoint x="520" y="411" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Fresh_Calc" bpmnElement="F_Fresh_Calc">
+        <di:waypoint x="544" y="387" />
+        <di:waypoint x="544" y="335" />
+        <di:waypoint x="633" y="335" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="560" y="305" width="30" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Fresh_Verify" bpmnElement="F_Fresh_Verify">
+        <di:waypoint x="544" y="435" />
+        <di:waypoint x="544" y="500" />
+        <di:waypoint x="633" y="500" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="559" y="465" width="30" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Calc_Merge" bpmnElement="F_Calc_Merge">
+        <di:waypoint x="779" y="335" />
+        <di:waypoint x="851" y="335" />
+        <di:waypoint x="851" y="387" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Verify_Merge" bpmnElement="F_Verify_Merge">
+        <di:waypoint x="779" y="500" />
+        <di:waypoint x="851" y="500" />
+        <di:waypoint x="851" y="435" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Merge_Review" bpmnElement="F_Merge_Review">
+        <di:waypoint x="827" y="411" />
+        <di:waypoint x="800" y="411" />
+        <di:waypoint x="800" y="256" />
+        <di:waypoint x="868" y="256" />
+        <di:waypoint x="868" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Review_Confirm" bpmnElement="F_Review_Confirm">
+        <di:waypoint x="949" y="156" />
+        <di:waypoint x="991" y="156" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Confirm_Skip" bpmnElement="F_Confirm_Skip">
+        <di:waypoint x="1039" y="156" />
+        <di:waypoint x="1110" y="156" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1057" y="123" width="30" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Confirm_Submit" bpmnElement="F_Confirm_Submit">
+        <di:waypoint x="1015" y="180" />
+        <di:waypoint x="1015" y="201" />
+        <di:waypoint x="1078" y="201" />
+        <di:waypoint x="1078" y="217" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1014" y="183" width="30" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Submit_Recheck" bpmnElement="F_Submit_Recheck">
+        <di:waypoint x="1078" y="290" />
+        <di:waypoint x="1078" y="373" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Recheck_Changed" bpmnElement="F_Recheck_Changed">
+        <di:waypoint x="1121" y="411" />
+        <di:waypoint x="1166" y="411" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Changed_Save" bpmnElement="F_Changed_Save">
+        <di:waypoint x="1190" y="387" />
+        <di:waypoint x="1190" y="335" />
+        <di:waypoint x="1237" y="335" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1197" y="313" width="30" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Changed_Conflict" bpmnElement="F_Changed_Conflict">
+        <di:waypoint x="1190" y="435" />
+        <di:waypoint x="1190" y="500" />
+        <di:waypoint x="1237" y="500" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1193" y="472" width="30" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Conflict_Stale" bpmnElement="F_Conflict_Stale">
+        <di:waypoint x="1382" y="500" />
+        <di:waypoint x="1432" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F_Save_Done" bpmnElement="F_Save_Done">
+        <di:waypoint x="1382" y="335" />
+        <di:waypoint x="1432" y="335" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

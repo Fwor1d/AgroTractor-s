@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1330" height="700" viewBox="0 0 1330 700" role="img">
+<title>DFD-1. Учёт использования парка</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#466658"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7f1"/>
+<g font-family="Arial, sans-serif" fill="#263b30">
+<text x="665.0" y="36" text-anchor="middle" font-size="23" font-weight="700"><tspan x="665.0" dy="0">DFD-1. Учёт использования парка</tspan></text>
+<rect x="45" y="90" width="195" height="59" rx="8" fill="#fcf0d7" stroke="#315a46" stroke-width="1.6"/>
+<text x="142.5" y="124.5" text-anchor="middle" font-size="15" font-weight="700"><tspan x="142.5" dy="0">E3. Администратор</tspan></text>
+<rect x="352" y="90" width="195" height="59" rx="8" fill="#fcf0d7" stroke="#315a46" stroke-width="1.6"/>
+<text x="449.5" y="124.5" text-anchor="middle" font-size="15" font-weight="700"><tspan x="449.5" dy="0">E4. Контроллер</tspan></text>
+<rect x="797" y="90" width="195" height="59" rx="8" fill="#fcf0d7" stroke="#315a46" stroke-width="1.6"/>
+<text x="894.5" y="124.5" text-anchor="middle" font-size="15" font-weight="700"><tspan x="894.5" dy="0">E1. Диспетчер</tspan></text>
+<rect x="1087" y="90" width="195" height="59" rx="8" fill="#fcf0d7" stroke="#315a46" stroke-width="1.6"/>
+<text x="1184.5" y="124.5" text-anchor="middle" font-size="15" font-weight="700"><tspan x="1184.5" dy="0">E2. Наблюдатель</tspan></text>
+<rect x="122" y="290" width="245" height="84" rx="24" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="244.5" y="327.1666666666667" text-anchor="middle" font-size="17" font-weight="700"><tspan x="244.5" dy="0">1. Вести доступ</tspan><tspan x="244.5" dy="21">и реестр</tspan></text>
+<rect x="523" y="290" width="245" height="84" rx="24" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="645.5" y="327.1666666666667" text-anchor="middle" font-size="17" font-weight="700"><tspan x="645.5" dy="0">2. Учесть</tspan><tspan x="645.5" dy="21">телеметрию</tspan></text>
+<rect x="932" y="290" width="245" height="84" rx="24" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="1054.5" y="327.1666666666667" text-anchor="middle" font-size="17" font-weight="700"><tspan x="1054.5" dy="0">3. Оценить машину</tspan><tspan x="1054.5" dy="21">и учесть решение</tspan></text>
+<polyline points="113,149 113,251 170,251 170,290" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="103" y="226" text-anchor="middle" font-size="13" font-weight="700"><tspan x="103" dy="0">B5</tspan></text>
+<polyline points="203,290 203,229 152,229 152,149" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="211" y="210" text-anchor="middle" font-size="13" font-weight="700"><tspan x="211" dy="0">B6</tspan></text>
+<polyline points="414,149 414,244 573,244 573,290" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="472" y="233" text-anchor="middle" font-size="13" font-weight="700"><tspan x="472" dy="0">B7</tspan></text>
+<polyline points="622,290 622,215 474,215 474,149" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="552" y="205" text-anchor="middle" font-size="13" font-weight="700"><tspan x="552" dy="0">B8</tspan></text>
+<polyline points="825,149 825,177 275,177 275,290" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="320" y="166" text-anchor="middle" font-size="13" font-weight="700"><tspan x="320" dy="0">B1а</tspan></text>
+<polyline points="311,290 311,197 850,197 850,149" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="370" y="220" text-anchor="middle" font-size="13" font-weight="700"><tspan x="370" dy="0">B2а</tspan></text>
+<polyline points="880,149 880,231 974,231 974,290" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="913" y="219" text-anchor="middle" font-size="13" font-weight="700"><tspan x="913" dy="0">B1б</tspan></text>
+<polyline points="1016,290 1016,202 924,202 924,149" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="963" y="192" text-anchor="middle" font-size="13" font-weight="700"><tspan x="963" dy="0">B2б</tspan></text>
+<polyline points="1134,149 1134,244 1083,244 1083,290" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1101" y="200" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1101" dy="0">B3</tspan></text>
+<polyline points="1140,290 1140,264 1221,264 1221,149" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1250" y="205" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1250" dy="0">B4</tspan></text>
+<rect x="42" y="560" width="258" height="69" rx="0" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="171.0" y="589.8333333333334" text-anchor="middle" font-size="16" font-weight="700"><tspan x="171.0" dy="0">D1. Пользователи,</tspan><tspan x="171.0" dy="20">машины и датчики</tspan></text>
+<rect x="368" y="560" width="258" height="69" rx="0" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="497.0" y="599.8333333333334" text-anchor="middle" font-size="16" font-weight="700"><tspan x="497.0" dy="0">D2. Показания</tspan></text>
+<rect x="698" y="560" width="258" height="69" rx="0" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="827.0" y="599.8333333333334" text-anchor="middle" font-size="16" font-weight="700"><tspan x="827.0" dy="0">D3. Простои</tspan></text>
+<rect x="1028" y="560" width="258" height="69" rx="0" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="1157.0" y="599.8333333333334" text-anchor="middle" font-size="16" font-weight="700"><tspan x="1157.0" dy="0">D4. Решения</tspan></text>
+<polyline points="169,374 169,560" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="151" y="449" text-anchor="middle" font-size="13" font-weight="700"><tspan x="151" dy="0">F1</tspan></text>
+<polyline points="221,560 221,374" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="240" y="495" text-anchor="middle" font-size="13" font-weight="700"><tspan x="240" dy="0">F2</tspan></text>
+<polyline points="280,560 280,439 558,439 558,374" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="352" y="427" text-anchor="middle" font-size="13" font-weight="700"><tspan x="352" dy="0">F3</tspan></text>
+<polyline points="588,374 588,493 491,493 491,560" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="512" y="518" text-anchor="middle" font-size="13" font-weight="700"><tspan x="512" dy="0">F4</tspan></text>
+<polyline points="648,374 648,509 770,509 770,560" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="761" y="524" text-anchor="middle" font-size="13" font-weight="700"><tspan x="761" dy="0">F5</tspan></text>
+<polyline points="300,580 335,580 335,537 1098,537 1098,374" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="372" y="531" text-anchor="middle" font-size="13" font-weight="700"><tspan x="372" dy="0">F6</tspan></text>
+<polyline points="524,560 524,478 979,478 979,374" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="683" y="468" text-anchor="middle" font-size="13" font-weight="700"><tspan x="683" dy="0">F7</tspan></text>
+<polyline points="905,560 905,450 1019,450 1019,374" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="951" y="439" text-anchor="middle" font-size="13" font-weight="700"><tspan x="951" dy="0">F8</tspan></text>
+<polyline points="714,560 714,476 672,476 672,374" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="734" y="488" text-anchor="middle" font-size="13" font-weight="700"><tspan x="734" dy="0">F11</tspan></text>
+<polyline points="467,560 467,457 610,457 610,374" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="501" y="446" text-anchor="middle" font-size="13" font-weight="700"><tspan x="501" dy="0">F12</tspan></text>
+<polyline points="1130,374 1130,560" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1148" y="471" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1148" dy="0">F9</tspan></text>
+<polyline points="1250,560 1250,417 1161,417 1161,374" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1231" y="406" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1231" dy="0">F10</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="515" viewBox="0 0 1100 515" role="img">
+<title>IDEF0 A-0. Поддержка решений по технике</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#466658"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7f1"/>
+<g font-family="Arial, sans-serif" fill="#263b30">
+<text x="550.0" y="36" text-anchor="middle" font-size="23" font-weight="700"><tspan x="550.0" dy="0">IDEF0 A-0. Поддержка решений по технике</tspan></text>
+<rect x="387" y="188" width="326" height="132" rx="0" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="550.0" y="238.0" text-anchor="middle" font-size="18" font-weight="700"><tspan x="550.0" dy="0">Учитывать использование</tspan><tspan x="550.0" dy="22">сельскохозяйственной техники</tspan><tspan x="550.0" dy="22">A0</tspan></text>
+<text x="550" y="93" text-anchor="middle" font-size="16" font-weight="400"><tspan x="550" dy="0">C1. Права и правила учёта</tspan><tspan x="550" dy="20">C2. Срок диагностики и пороги рекомендаций</tspan></text>
+<polyline points="550,131 550,188" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="216" y="205" text-anchor="middle" font-size="15" font-weight="400"><tspan x="216" dy="0">I1. Учётные и инвентарные данные</tspan><tspan x="216" dy="19">I2. Сигналы датчика</tspan><tspan x="216" dy="19">I3. Запросы и подтверждения</tspan></text>
+<polyline points="45,271 387,271" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="882" y="205" text-anchor="middle" font-size="15" font-weight="400"><tspan x="882" dy="0">O1. Сводка и карточки</tspan><tspan x="882" dy="19">O2. Учтённые простои</tspan><tspan x="882" dy="19">O3. Рекомендации и решения</tspan></text>
+<polyline points="713,271 1054,271" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="550,409 550,320" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="550" y="437" text-anchor="middle" font-size="16" font-weight="400"><tspan x="550" dy="0">M1. Диспетчер, наблюдатель и администратор</tspan><tspan x="550" dy="20">M2. Датчик, React, Django REST Framework и SQLite</tspan></text>
+</g>
+</svg>

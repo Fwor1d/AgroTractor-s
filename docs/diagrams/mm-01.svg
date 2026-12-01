@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img">
+<title>MM-01. Предметная область «АгроТракторс»</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#466658"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7f1"/>
+<g font-family="Arial, sans-serif" fill="#263b30">
+<text x="550.0" y="36" text-anchor="middle" font-size="23" font-weight="700"><tspan x="550.0" dy="0">MM-01. Предметная область «АгроТракторс»</tspan></text>
+<polyline points="430,306 370,137" fill="none" stroke="#466658" stroke-width="1.7"/>
+<polyline points="430,306 370,306" fill="none" stroke="#466658" stroke-width="1.7"/>
+<polyline points="430,306 370,475" fill="none" stroke="#466658" stroke-width="1.7"/>
+<polyline points="670,306 730,137" fill="none" stroke="#466658" stroke-width="1.7"/>
+<polyline points="670,306 730,306" fill="none" stroke="#466658" stroke-width="1.7"/>
+<polyline points="670,306 730,475" fill="none" stroke="#466658" stroke-width="1.7"/>
+<rect x="430" y="250" width="240" height="112" rx="8" fill="#dce9d5" stroke="#315a46" stroke-width="1.6"/>
+<text x="550.0" y="300.8333333333333" text-anchor="middle" font-size="19" font-weight="700"><tspan x="550.0" dy="0">Единица техники</tspan><tspan x="550.0" dy="23">Готовность к работе</tspan></text>
+<rect x="55" y="85" width="315" height="104" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="212.5" y="112" text-anchor="middle" font-size="17" font-weight="700"><tspan x="212.5" dy="0">Пользователи и роли</tspan></text>
+<text x="212.5" y="142" text-anchor="middle" font-size="15" font-weight="400"><tspan x="212.5" dy="0">Диспетчер • наблюдатель</tspan><tspan x="212.5" dy="19">Администратор • датчик</tspan></text>
+<rect x="55" y="254" width="315" height="104" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="212.5" y="281" text-anchor="middle" font-size="17" font-weight="700"><tspan x="212.5" dy="0">Функции</tspan></text>
+<text x="212.5" y="311" text-anchor="middle" font-size="15" font-weight="400"><tspan x="212.5" dy="0">Реестр • обзор • поиск</tspan><tspan x="212.5" dy="19">Простой • рекомендация • решение</tspan></text>
+<rect x="55" y="423" width="315" height="104" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="212.5" y="450" text-anchor="middle" font-size="17" font-weight="700"><tspan x="212.5" dy="0">Сущности и данные</tspan></text>
+<text x="212.5" y="480" text-anchor="middle" font-size="15" font-weight="400"><tspan x="212.5" dy="0">Машина • датчик • показание</tspan><tspan x="212.5" dy="19">Простой • решение</tspan></text>
+<rect x="730" y="85" width="315" height="104" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="887.5" y="112" text-anchor="middle" font-size="17" font-weight="700"><tspan x="887.5" dy="0">Бизнес-процессы</tspan></text>
+<text x="887.5" y="142" text-anchor="middle" font-size="15" font-weight="400"><tspan x="887.5" dy="0">Получить сигнал • учесть простой</tspan><tspan x="887.5" dy="19">Оценить готовность • записать решение</tspan></text>
+<rect x="730" y="254" width="315" height="104" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="887.5" y="281" text-anchor="middle" font-size="17" font-weight="700"><tspan x="887.5" dy="0">Внешние источники</tspan></text>
+<text x="887.5" y="311" text-anchor="middle" font-size="15" font-weight="400"><tspan x="887.5" dy="0">Контроллер или симулятор</tspan><tspan x="887.5" dy="19">Уровень и качество топлива</tspan></text>
+<rect x="730" y="423" width="315" height="104" rx="8" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="887.5" y="450" text-anchor="middle" font-size="17" font-weight="700"><tspan x="887.5" dy="0">Ограничения и риски</tspan></text>
+<text x="887.5" y="480" text-anchor="middle" font-size="15" font-weight="400"><tspan x="887.5" dy="0">Потеря связи • устаревшие данные</tspan><tspan x="887.5" dy="19">Оценочные пороги • один парк</tspan></text>
+</g>
+</svg>

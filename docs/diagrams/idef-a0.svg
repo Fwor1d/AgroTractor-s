@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1330" height="570" viewBox="0 0 1330 570" role="img">
+<title>IDEF0 A0. Декомпозиция учёта использования</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#466658"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7f1"/>
+<g font-family="Arial, sans-serif" fill="#263b30">
+<text x="665.0" y="36" text-anchor="middle" font-size="23" font-weight="700"><tspan x="665.0" dy="0">IDEF0 A0. Декомпозиция учёта использования</tspan></text>
+<rect x="207" y="220" width="237" height="114" rx="0" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="325.5" y="272.1666666666667" text-anchor="middle" font-size="17" font-weight="700"><tspan x="325.5" dy="0">A1. Вести реестр</tspan><tspan x="325.5" dy="21">и разграничивать доступ</tspan></text>
+<text x="325.5" y="117" text-anchor="middle" font-size="14" font-weight="400"><tspan x="325.5" dy="0">C1. Права доступа</tspan><tspan x="325.5" dy="18">и уникальность кода</tspan></text>
+<polyline points="325.5,168 325.5,220" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="325.5,416 325.5,334" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="325.5" y="442" text-anchor="middle" font-size="14" font-weight="400"><tspan x="325.5" dy="0">M1. Администратор и диспетчер</tspan><tspan x="325.5" dy="18">M2. Django и SQLite</tspan></text>
+<rect x="545" y="220" width="237" height="114" rx="0" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="663.5" y="272.1666666666667" text-anchor="middle" font-size="17" font-weight="700"><tspan x="663.5" dy="0">A2. Преобразовывать</tspan><tspan x="663.5" dy="21">телеметрию</tspan></text>
+<text x="663.5" y="117" text-anchor="middle" font-size="14" font-weight="400"><tspan x="663.5" dy="0">C1. Правила сигнала</tspan><tspan x="663.5" dy="18">и границы простоя</tspan></text>
+<polyline points="663.5,168 663.5,220" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="663.5,416 663.5,334" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="663.5" y="442" text-anchor="middle" font-size="14" font-weight="400"><tspan x="663.5" dy="0">M2. Датчик, Django и SQLite</tspan></text>
+<rect x="883" y="220" width="237" height="114" rx="0" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="1001.5" y="272.1666666666667" text-anchor="middle" font-size="17" font-weight="700"><tspan x="1001.5" dy="0">A3. Оценивать готовность</tspan><tspan x="1001.5" dy="21">и учитывать решения</tspan></text>
+<text x="1001.5" y="117" text-anchor="middle" font-size="14" font-weight="400"><tspan x="1001.5" dy="0">C1. Право подтверждения</tspan><tspan x="1001.5" dy="18">C2. Диагностика и пороги</tspan></text>
+<polyline points="1001.5,168 1001.5,220" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="1001.5,416 1001.5,334" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1001.5" y="442" text-anchor="middle" font-size="14" font-weight="400"><tspan x="1001.5" dy="0">M1. Диспетчер и наблюдатель</tspan><tspan x="1001.5" dy="18">M2. React, Django и SQLite</tspan></text>
+<text x="112" y="253" text-anchor="middle" font-size="13" font-weight="400"><tspan x="112" dy="0">I1. Учётные и</tspan><tspan x="112" dy="17">инвентарные данные</tspan></text>
+<polyline points="24,317 207,317" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="1120,317 1306,317" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1219" y="252" text-anchor="middle" font-size="13" font-weight="400"><tspan x="1219" dy="0">O1. Сводка и карточки</tspan><tspan x="1219" dy="17">O2. Учтённые простои</tspan><tspan x="1219" dy="17">O3. Решения и советы</tspan></text>
+<polyline points="444,277 545,277" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="494.5" y="237" text-anchor="middle" font-size="12" font-weight="400"><tspan x="494.5" dy="0">Карточка,</tspan><tspan x="494.5" dy="16">привязка</tspan></text>
+<polyline points="782,277 883,277" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="832.5" y="237" text-anchor="middle" font-size="12" font-weight="400"><tspan x="832.5" dy="0">Показания,</tspan><tspan x="832.5" dy="16">простои</tspan></text>
+<text x="493" y="302" text-anchor="middle" font-size="12" font-weight="700"><tspan x="493" dy="0">I2. Сигнал</tspan></text>
+<polyline points="445,316 545,316" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="831" y="302" text-anchor="middle" font-size="12" font-weight="700"><tspan x="831" dy="0">I3. Запрос</tspan></text>
+<polyline points="783,316 883,316" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+</g>
+</svg>

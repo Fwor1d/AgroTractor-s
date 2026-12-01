@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1530" height="620" viewBox="0 0 1530 620" role="img">
+<title>BPMN-01. Оценка машины и фиксация решения</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#466658"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7f1"/>
+<g font-family="Arial, sans-serif" fill="#263b30">
+<text x="765.0" y="36" text-anchor="middle" font-size="23" font-weight="700"><tspan x="765.0" dy="0">BPMN-01. Оценка машины и фиксация решения</tspan></text>
+<rect x="38" y="68" width="1460" height="508" rx="0" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<rect x="38" y="68" width="50" height="508" rx="0" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<polyline points="38,295 1498,295" fill="none" stroke="#466658" stroke-width="1.7"/>
+<text x="63" y="181" transform="rotate(-90 63 181)" text-anchor="middle" font-size="16" font-weight="700">Диспетчер</text>
+<text x="63" y="438" transform="rotate(-90 63 438)" text-anchor="middle" font-size="16" font-weight="700">Система</text>
+<polyline points="148,156 200,156" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="332,156 419,156 419,372" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="486,411 520,411" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="544,387 544,335 633,335" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="575" y="317" text-anchor="middle" font-size="13" font-weight="700"><tspan x="575" dy="0">Да</tspan></text>
+<polyline points="544,435 544,500 633,500" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="574" y="477" text-anchor="middle" font-size="13" font-weight="700"><tspan x="574" dy="0">Нет</tspan></text>
+<polyline points="779,335 851,335 851,387" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="779,500 851,500 851,435" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="827,411 800,411 800,256 868,256 868,195" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="949,156 991,156" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="1039,156 1110,156" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1072" y="135" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1072" dy="0">Нет</tspan></text>
+<polyline points="1015,180 1015,201 1078,201 1078,217" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1029" y="195" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1029" dy="0">Да</tspan></text>
+<polyline points="1078,290 1078,373" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="1121,411 1166,411" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="1190,387 1190,335 1237,335" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1212" y="325" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1212" dy="0">Да</tspan></text>
+<polyline points="1190,435 1190,500 1237,500" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="1208" y="484" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1208" dy="0">Нет</tspan></text>
+<polyline points="1382,500 1432,500" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="1382,335 1432,335" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<circle cx="131.0" cy="156.0" r="16" fill="white" stroke="#315a46" stroke-width="1.7"/>
+<text x="131.0" y="191" text-anchor="middle" font-size="13" font-weight="400"><tspan x="131.0" dy="0">Нужна оценка</tspan><tspan x="131.0" dy="17">машины</tspan></text>
+<rect x="200" y="117" width="132" height="78" rx="9" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="266.0" y="151.66666666666666" text-anchor="middle" font-size="14" font-weight="700"><tspan x="266.0" dy="0">Открыть</tspan><tspan x="266.0" dy="18">карточку</tspan></text>
+<text x="215" y="134" text-anchor="middle" font-size="12" font-weight="400"><tspan x="215" dy="0">○</tspan></text>
+<rect x="352" y="372" width="134" height="78" rx="9" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="419.0" y="406.6666666666667" text-anchor="middle" font-size="14" font-weight="700"><tspan x="419.0" dy="0">Проверить</tspan><tspan x="419.0" dy="18">показание</tspan></text>
+<text x="367" y="389" text-anchor="middle" font-size="12" font-weight="400"><tspan x="367" dy="0">⚙</tspan></text>
+<polygon points="544.0,387 568,411.0 544.0,435 520,411.0" fill="#fcf0d7" stroke="#315a46" stroke-width="1.7"/>
+<text x="544.0" y="417.0" text-anchor="middle" font-size="20" font-weight="700"><tspan x="544.0" dy="0">×</tspan></text>
+<text x="544.0" y="375" text-anchor="middle" font-size="13" font-weight="700"><tspan x="544.0" dy="0">Сигнал свежий?</tspan></text>
+<rect x="633" y="296" width="146" height="78" rx="9" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="706.0" y="330.6666666666667" text-anchor="middle" font-size="14" font-weight="700"><tspan x="706.0" dy="0">Рассчитать</tspan><tspan x="706.0" dy="18">рекомендацию</tspan></text>
+<text x="648" y="313" text-anchor="middle" font-size="12" font-weight="400"><tspan x="648" dy="0">⚙</tspan></text>
+<rect x="633" y="461" width="146" height="78" rx="9" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="706.0" y="495.6666666666667" text-anchor="middle" font-size="14" font-weight="700"><tspan x="706.0" dy="0">Предложить</tspan><tspan x="706.0" dy="18">проверить данные</tspan></text>
+<text x="648" y="478" text-anchor="middle" font-size="12" font-weight="400"><tspan x="648" dy="0">⚙</tspan></text>
+<polygon points="851.0,387 875,411.0 851.0,435 827,411.0" fill="#fcf0d7" stroke="#315a46" stroke-width="1.7"/>
+<text x="851.0" y="417.0" text-anchor="middle" font-size="20" font-weight="700"><tspan x="851.0" dy="0">×</tspan></text>
+<rect x="803" y="117" width="146" height="78" rx="9" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="876.0" y="151.66666666666666" text-anchor="middle" font-size="14" font-weight="700"><tspan x="876.0" dy="0">Рассмотреть</tspan><tspan x="876.0" dy="18">рекомендацию</tspan></text>
+<text x="818" y="134" text-anchor="middle" font-size="12" font-weight="400"><tspan x="818" dy="0">○</tspan></text>
+<polygon points="1015.0,132 1039,156.0 1015.0,180 991,156.0" fill="#fcf0d7" stroke="#315a46" stroke-width="1.7"/>
+<text x="1015.0" y="162.0" text-anchor="middle" font-size="20" font-weight="700"><tspan x="1015.0" dy="0">×</tspan></text>
+<text x="1015.0" y="120" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1015.0" dy="0">Подтвердить?</tspan></text>
+<circle cx="1127.0" cy="156.0" r="16" fill="white" stroke="#315a46" stroke-width="4"/>
+<text x="1127.0" y="191" text-anchor="middle" font-size="13" font-weight="400"><tspan x="1127.0" dy="0">Без записи</tspan></text>
+<rect x="1012" y="217" width="132" height="73" rx="9" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="1078.0" y="249.16666666666669" text-anchor="middle" font-size="14" font-weight="700"><tspan x="1078.0" dy="0">Подтвердить</tspan><tspan x="1078.0" dy="18">решение</tspan></text>
+<text x="1027" y="234" text-anchor="middle" font-size="12" font-weight="400"><tspan x="1027" dy="0">○</tspan></text>
+<rect x="981" y="373" width="140" height="76" rx="9" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="1051.0" y="406.6666666666667" text-anchor="middle" font-size="14" font-weight="700"><tspan x="1051.0" dy="0">Перепроверить</tspan><tspan x="1051.0" dy="18">основание</tspan></text>
+<text x="996" y="390" text-anchor="middle" font-size="12" font-weight="400"><tspan x="996" dy="0">⚙</tspan></text>
+<polygon points="1190.0,387 1214,411.0 1190.0,435 1166,411.0" fill="#fcf0d7" stroke="#315a46" stroke-width="1.7"/>
+<text x="1190.0" y="417.0" text-anchor="middle" font-size="20" font-weight="700"><tspan x="1190.0" dy="0">×</tspan></text>
+<text x="1190.0" y="375" text-anchor="middle" font-size="13" font-weight="700"><tspan x="1190.0" dy="0">Данные прежние?</tspan></text>
+<rect x="1237" y="461" width="145" height="78" rx="9" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="1309.5" y="495.6666666666667" text-anchor="middle" font-size="14" font-weight="700"><tspan x="1309.5" dy="0">Сообщить</tspan><tspan x="1309.5" dy="18">об изменениях</tspan></text>
+<text x="1252" y="478" text-anchor="middle" font-size="12" font-weight="400"><tspan x="1252" dy="0">⚙</tspan></text>
+<rect x="1237" y="296" width="145" height="78" rx="9" fill="#e7f2f6" stroke="#315a46" stroke-width="1.6"/>
+<text x="1309.5" y="330.6666666666667" text-anchor="middle" font-size="14" font-weight="700"><tspan x="1309.5" dy="0">Записать</tspan><tspan x="1309.5" dy="18">решение</tspan></text>
+<text x="1252" y="313" text-anchor="middle" font-size="12" font-weight="400"><tspan x="1252" dy="0">⚙</tspan></text>
+<circle cx="1449.0" cy="500.0" r="16" fill="white" stroke="#315a46" stroke-width="4"/>
+<text x="1449.0" y="535" text-anchor="middle" font-size="13" font-weight="400"><tspan x="1449.0" dy="0">Нужна новая</tspan><tspan x="1449.0" dy="17">оценка</tspan></text>
+<circle cx="1449.0" cy="335.0" r="16" fill="white" stroke="#315a46" stroke-width="4"/>
+<text x="1449.0" y="370" text-anchor="middle" font-size="13" font-weight="400"><tspan x="1449.0" dy="0">Решение</tspan><tspan x="1449.0" dy="17">записано</tspan></text>
+</g>
+</svg>

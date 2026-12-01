@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="620" viewBox="0 0 1270 620" role="img">
+<title>DFD-0. Контекст системы</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#466658"/></marker></defs>
+<rect width="100%" height="100%" fill="#f4f7f1"/>
+<g font-family="Arial, sans-serif" fill="#263b30">
+<text x="635.0" y="36" text-anchor="middle" font-size="23" font-weight="700"><tspan x="635.0" dy="0">DFD-0. Контекст системы</tspan></text>
+<rect x="490" y="190" width="290" height="230" rx="28" fill="#ffffff" stroke="#315a46" stroke-width="1.6"/>
+<text x="635.0" y="299.3333333333333" text-anchor="middle" font-size="22" font-weight="700"><tspan x="635.0" dy="0">0</tspan><tspan x="635.0" dy="26">АгроТракторс</tspan></text>
+<rect x="32" y="113" width="192" height="85" rx="8" fill="#fcf0d7" stroke="#315a46" stroke-width="1.6"/>
+<text x="128.0" y="160.83333333333334" text-anchor="middle" font-size="16" font-weight="700"><tspan x="128.0" dy="0">E1. Диспетчер</tspan></text>
+<rect x="32" y="245" width="192" height="85" rx="8" fill="#fcf0d7" stroke="#315a46" stroke-width="1.6"/>
+<text x="128.0" y="292.8333333333333" text-anchor="middle" font-size="16" font-weight="700"><tspan x="128.0" dy="0">E2. Наблюдатель</tspan></text>
+<rect x="32" y="377" width="192" height="85" rx="8" fill="#fcf0d7" stroke="#315a46" stroke-width="1.6"/>
+<text x="128.0" y="424.8333333333333" text-anchor="middle" font-size="16" font-weight="700"><tspan x="128.0" dy="0">E3. Администратор</tspan></text>
+<rect x="1025" y="245" width="210" height="85" rx="8" fill="#fcf0d7" stroke="#315a46" stroke-width="1.6"/>
+<text x="1130.0" y="292.8333333333333" text-anchor="middle" font-size="16" font-weight="700"><tspan x="1130.0" dy="0">E4. Контроллер</tspan></text>
+<polyline points="224,136 424,136 424,212 490,212" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="490,236 390,236 390,171 224,171" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="337" y="126" text-anchor="middle" font-size="13" font-weight="400"><tspan x="337" dy="0">B1. Запросы и решение</tspan></text>
+<text x="320" y="192" text-anchor="middle" font-size="13" font-weight="400"><tspan x="320" dy="0">B2. Карточка и журнал</tspan></text>
+<polyline points="224,269 424,269 424,282 490,282" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="490,306 390,306 390,304 224,304" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="337" y="259" text-anchor="middle" font-size="13" font-weight="400"><tspan x="337" dy="0">B3. Запрос просмотра</tspan></text>
+<text x="320" y="325" text-anchor="middle" font-size="13" font-weight="400"><tspan x="320" dy="0">B4. Сводка и журналы</tspan></text>
+<polyline points="224,401 424,401 424,356 490,356" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="490,380 390,380 390,436 224,436" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="314" y="391" text-anchor="middle" font-size="13" font-weight="400"><tspan x="314" dy="0">B5. Данные настройки</tspan></text>
+<text x="320" y="457" text-anchor="middle" font-size="13" font-weight="400"><tspan x="320" dy="0">B6. Результат настройки</tspan></text>
+<polyline points="1025,272 780,272" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="780,310 1025,310" fill="none" stroke="#466658" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="900" y="260" text-anchor="middle" font-size="13" font-weight="400"><tspan x="900" dy="0">B7. Сигнал и ключ</tspan></text>
+<text x="902" y="334" text-anchor="middle" font-size="13" font-weight="400"><tspan x="902" dy="0">B8. Ответ о приёме</tspan></text>
+</g>
+</svg>
