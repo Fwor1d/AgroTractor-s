@@ -91,3 +91,17 @@ td small { display: block; }
   .page-heading { align-items: start; flex-direction: column; }
   .identity { font-size: .75rem; }
 }
+.demo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: .55rem 1rem;
+  padding: .8rem 1rem;
+  margin-bottom: 1.1rem;
+  background: #e7efdf;
+  border: 1px solid #c5d6bc;
+  border-radius: .65rem;
+}
+.demo-banner p { margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+.demo-banner a { color: var(--green); font-weight: 650; }

@@ -1,3 +1,5 @@
+import { demoMode, demoResponse } from './demo.js';
+
 export class ApiError extends Error {
   constructor(status, message) {
     super(message);
@@ -26,6 +28,12 @@ function errorMessage(data, fallback) {
 }
 
 export async function api(path, { method = 'GET', body, signal } = {}) {
+  if (demoMode) {
+    signal?.throwIfAborted();
+    const [status, data] = demoResponse(path, method, body);
+    if (status >= 400) throw new ApiError(status, data.detail);
+    return structuredClone(data);
+  }
   const headers = { Accept: 'application/json' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (!['GET', 'HEAD'].includes(method)) headers['X-CSRFToken'] = csrfCookie();
