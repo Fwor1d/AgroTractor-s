@@ -26,7 +26,7 @@ h2 { font-size: 1.22rem; letter-spacing: -.015em; margin-bottom: .85rem; }
 small { font-size: .83em; }
 header { background: var(--deep); color: #fff; }
 .header-inner, .workspace { max-width: 1260px; margin: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
-.header-inner { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.header-inner { min-height: 72px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
 .brand { display: flex; align-items: center; gap: .6rem; font-weight: 780; font-size: 1.16rem; }
 .brand-mark { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; background: #d8e6ab; color: var(--deep); border-radius: .55rem; font-size: 1.25rem; }
 .identity { display: flex; align-items: center; gap: .8rem; font-size: .9rem; overflow-wrap: anywhere; }
@@ -89,7 +89,8 @@ td small { display: block; }
   .toolbar label:first-child { grid-column: 1 / -1; }
   .detail-grid { grid-template-columns: 1fr; }
   .page-heading { align-items: start; flex-direction: column; }
-  .identity { font-size: .75rem; }
+  .header-inner { padding-block: .6rem; row-gap: .45rem; }
+  .identity { width: 100%; justify-content: space-between; font-size: .8rem; }
 }
 .demo-banner {
   display: flex;
