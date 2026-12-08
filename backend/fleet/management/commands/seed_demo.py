@@ -1,3 +1,4 @@
+import os
 from datetime import timedelta
 from secrets import token_urlsafe
 
@@ -16,8 +17,14 @@ from fleet.services import accept_sample
 class Command(BaseCommand):
     help = "Загрузить пять демонстрационных машин и создать локальные учётные записи."
 
+    demo_accounts = (
+        ("agro_demo_manager", True, "DEMO_MANAGER_PASSWORD", "dispatcher-demo-2026"),
+        ("agro_demo_observer", False, "DEMO_OBSERVER_PASSWORD", "observer-demo-2026"),
+    )
+
     def add_arguments(self, parser):
         parser.add_argument("--reset-demo-passwords", action="store_true")
+        parser.add_argument("--random-passwords", action="store_true")
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -26,14 +33,17 @@ class Command(BaseCommand):
         group, _ = Group.objects.get_or_create(name="fleet_managers")
         users = get_user_model()
         accounts = []
-        for username, manager in [("agro_demo_manager", True), ("agro_demo_observer", False)]:
+        for username, manager, env_name, default_password in self.demo_accounts:
             user, created = users.objects.get_or_create(username=username)
             if created and manager:
                 user.groups.add(group)
             if not created and (user.is_staff or user.is_superuser or user.groups.filter(name=group.name).exists() != manager):
                 raise CommandError(f"Имя {username} занято другой учётной записью.")
             if created or options["reset_demo_passwords"]:
-                password = token_urlsafe(15)
+                if options["random_passwords"]:
+                    password = token_urlsafe(15)
+                else:
+                    password = os.getenv(env_name) or default_password
                 user.set_password(password)
                 user.save(update_fields=["password"])
                 accounts.append(f"{username}: {password}")
@@ -69,4 +79,7 @@ class Command(BaseCommand):
         for value in accounts + lines:
             self.stdout.write(value)
         if not accounts:
-            self.stdout.write("Учётные записи уже существуют. Для нового пароля: seed_demo --reset-demo-passwords.")
+            self.stdout.write(
+                "Учётные записи уже существуют, пароли не менялись. "
+                "Демонстрационные пароли — в README; новые: seed_demo --reset-demo-passwords [--random-passwords]."
+            )
