@@ -7,6 +7,7 @@ import './style.css';
 import { Showcase, FieldPass } from './Showcase.jsx';
 import FarmMap from './farm/FarmMap.jsx';
 import Inspection from './inspection/Inspection.jsx';
+import { inspections } from './inspection/parts.js';
 import { Map as MapIcon, Search, ArrowUpDown, LayoutGrid, Tractor, Box, RefreshCw, ChevronLeft, RotateCcw, Activity, CirclePause, RadioTower, Warehouse, Github } from 'lucide-react';
 
 const kinds = { tractor: 'Трактор', harvester: 'Комбайн', other: 'Другая техника' };
@@ -114,14 +115,14 @@ function FleetList({ featured, stats, catalog, busy, error, filters, setFilters,
       {catalog?.results.length === 0 && !busy && <p className="subtle-text">По этому запросу машин нет.</p>}
       {!!catalog?.results.length && <div className="table-scroll">
         <table>
-          <thead><tr><th>Машина</th><th>Состояние</th><th>Топливо</th><th>Простой за 30 дней</th><th>Рекомендация</th>{demoMode && <th>Осмотр</th>}</tr></thead>
+          <thead><tr><th>Машина</th><th>Состояние</th><th>Топливо</th><th>Простой за 30 дней</th><th>Рекомендация</th><th>Осмотр</th></tr></thead>
           <tbody>{catalog.results.map((unit) => <tr key={unit.id}>
             <td><div className="machine"><span className="machine-icon"><Tractor size={23}/></span><div><button className="text-button" onClick={() => onOpen(unit.id)}>{unit.name}</button><small>{unit.inventory_code} · {kinds[unit.kind]}</small></div></div></td>
             <td><Status unit={unit} /></td>
             <td>{unit.telemetry ? <span className="fuel">{unit.telemetry.fuel_percent} %<meter min="0" max="100" value={unit.telemetry.fuel_percent}/></span> : '—'}</td>
             <td>{number.format(unit.recommendation.downtime_hours)} ч</td>
             <td><span className={'action ' + unit.recommendation.action}>{actions[unit.recommendation.action]}</span></td>
-            {demoMode && <td>{['TR-02', 'TR-03'].includes(unit.inventory_code) && <button className="primary inspect-link" onClick={() => onOpen(unit.id)}><Box size={18}/>3D-осмотр</button>}</td>}
+            <td>{Object.hasOwn(inspections, unit.inventory_code) && <button className="primary inspect-link" onClick={() => onOpen(unit.id)}><Box size={18}/>3D-осмотр</button>}</td>
           </tr>)}</tbody>
         </table>
       </div>}
@@ -191,7 +192,7 @@ function MachineDetails({ backLabel, finish, unit, error, onBack, onEdit, onRefr
       <div className="page-heading"><div><h1>{unit.name}</h1><p className="muted">{unit.inventory_code} · {kinds[unit.kind]} · {unit.manufactured_year} г.</p></div>
         <div className="button-row"><button onClick={onRefresh}><RefreshCw size={16}/>Обновить</button>{manager && !demoMode && <button onClick={onEdit}>Редактировать</button>}</div>
       </div>
-      {demoMode && ['TR-02', 'TR-03'].includes(unit.inventory_code) && <Inspection exterior={unit.inventory_code === 'TR-02'} onFail={finish} />}
+      {Object.hasOwn(inspections, unit.inventory_code) && <Inspection key={unit.inventory_code} code={unit.inventory_code} name={unit.name} onFail={finish} />}
       <div className="detail-grid">
         <section className="panel box">
           <h2>Показания датчика</h2>

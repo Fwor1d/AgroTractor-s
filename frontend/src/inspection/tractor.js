@@ -80,7 +80,7 @@ function badge(parent, s) {
   ).rotation.y = s > 0 ? 0 : pi;
 }
 
-export function tractor() {
+export default function tractor() {
   const root = new T.Group();
   box(root, black, 0, 0.84, 0, 4.6, 0.37, 0.84, 0.08);
   for (const s of [-1, 1]) {
@@ -155,5 +155,20 @@ export function tractor() {
   // Make the space between the pulleys part of the same touch target.
   const hitArea = box(belt, black, 0, 0, 0, 0.24, 0.93, 0.42);
   hitArea.material.visible = false;
-  return { root, hood, grille, radiator, belt, filter, battery };
+  return {
+    root,
+    closed:[.07,1.31,2.66,3.34], expanded:[.98,1.67,2.85,4.4],
+    moves:[
+      [hood,0,[],[0,0,.815],665],
+      [grille,350,[2.42,0,-.52]],
+      [radiator,500,[1.32,.29,-.23]],
+      [belt,650,[1.55,1.04,1.32],[0,-.53,0]],
+      [filter,790,[.24,.63,1.09]],
+      [battery,880,[.1,.54,1.22]],
+    ],
+    views:{
+      tire:[1.85,4,2,12,[1.57,.69,.96]], engine:[1.85,5,2,12],
+      belt:[2.6,12,3,6], radiator:[2.6,8,4,-10],
+    }
+  };
 }

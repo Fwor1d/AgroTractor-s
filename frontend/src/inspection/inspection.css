@@ -326,10 +326,40 @@
   pointer-events: auto;
   opacity: 0;
 }
-.exterior .condition {
-  margin-top: 15px;
-  padding: 15px 10px;
-}
-.exterior button svg {
+.condition .locate {
   color: var(--green);
+  margin-top: 8px;
+  font-size: 13px;
+  min-height: 36px;
+  padding: 5px 10px;
+}
+.part-list {
+  display: flex;
+  flex-direction: column;
+}
+.part-list button {
+  flex: 1;
+  max-height: 66px;
+}
+@media (max-width: 920px) {
+  .part-list button {
+    flex: auto;
+  }
+  .condition .locate {
+    min-height: 40px;
+  }
+}
+.stage.unavailable {
+  min-height: 145px;
+}
+.gesture[hidden] {
+  display: none;
+}
+@media (min-width: 921px) {
+  .condition {
+    padding-block: 12px;
+  }
+  .condition h2 {
+    margin: 3px 0;
+  }
 }
