@@ -92,17 +92,40 @@ td small { display: block; }
   .header-inner { padding-block: .6rem; row-gap: .45rem; }
   .identity { width: 100%; justify-content: space-between; font-size: .8rem; }
 }
-.demo-banner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: start;
-  gap: .55rem 1rem;
-  padding: .8rem 1rem;
-  margin-bottom: 1.1rem;
-  background: #e7efdf;
-  border: 1px solid #c5d6bc;
-  border-radius: .65rem;
+:root {background:#f3f6f5;--deep:#10372f;--green:#116649;--line:#dbe5e0;--muted:#536960}
+button {display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.brand-mark {background:#b0efbd}
+.identity a {display:flex;color:#d8eee4}
+.workspace {padding-top:24px}
+h1 {font-size:clamp(28px,3vw,36px)}
+.back {background:none;border:none;padding:0;min-height:26px;font-weight:600;color:var(--green);margin-bottom:10px}
+.demo-banner {display:flex;align-items:center;justify-content:space-between;gap:12px;background:#dff2e8;border:1px solid #bedecf;border-radius:14px;margin-bottom:18px;padding:16px 20px}
+.demo-banner p {color:#365c50;font-size:15px}
+.primary {white-space:nowrap}
+.metric i {float:right;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#2c6173;background:#eaf3f9}
+.metric.working i {background:#e1f6eb;color:#116649}
+.metric.idle i {background:#fff2d6;color:#995308}
+.metric.stale i {color:#566574;background:#eff2f5}
+.metric span {font-size:15px}
+.panel,.metric {box-shadow:0 2px 5px #11372e05}
+.text-button {text-decoration:none}
+.text-button:hover {text-decoration:underline}
+th {background:#f5f8f7;font-size:14px}
+tbody tr:hover {background:#f8fcfa}
+.inspect-link {font-size:14px;min-height:36px;padding:6px 10px}
+@media(max-width:760px){
+  .demo-banner {align-items:start;flex-direction:column}
+  .metric i,.identity a {display:none}
+  .metric {padding:10px}
+  .page-heading {flex-flow:row wrap;align-items:center}
+  table,tbody {display:block;min-width:0}
+  thead {position:absolute;clip-path:inset(100%)}
+  tbody tr {display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding:15px}
+  td {border:none;padding:0}
+  td:first-child {flex:1 0 46%}
+  td:nth-child(3),td:nth-child(4) {color:var(--muted);font-size:14px}
+  td:nth-child(3)::before {content:'Топливо '}
+  td:nth-child(4)::before {content:'Простой за 30 дней '}
+  td:nth-child(5) {width:100%}
+  td:empty {display:none}
 }
-.demo-banner p { margin-top: .2rem; color: var(--muted); font-size: .9rem; }
-.demo-banner a { color: var(--green); font-weight: 650; }
