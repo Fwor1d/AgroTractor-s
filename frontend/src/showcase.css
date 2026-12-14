@@ -1,0 +1,269 @@
+.showcase {
+  background: radial-gradient(ellipse 50% 100% at 73% 58%, #526066, #222c2f 75%, #1b2527);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  min-height: clamp(340px, 28vw, 394px);
+}
+.floor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 25%, black 78%);
+}
+.floor::before {
+  content: '';
+  position: absolute;
+  inset: 0 -60% -100%;
+  transform: perspective(330px) rotateX(65deg) rotateZ(-18deg);
+  background:
+    linear-gradient(#deeaff30 1px, transparent 1px), linear-gradient(90deg, #deeaff30 1px, transparent 1px);
+  background-size: 74px 74px;
+  mask-image: radial-gradient(ellipse closest-side, black, transparent);
+}
+.hero-copy {
+  padding: 38px 4.4%;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow,
+.model-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  color: #c2ed99;
+}
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+.showcase h1 {
+  font-size: clamp(46px, 5.25vw, 76px);
+  letter-spacing: -0.065em;
+  margin: 10px 0 14px;
+  line-height: 1.1;
+}
+.showcase p {
+  font-size: clamp(15px, 1.24vw, 18px);
+  color: #d1dbd9;
+  max-width: min(39vw, 435px);
+  line-height: 1.55;
+}
+.showcase button {
+  margin-top: 28px;
+  background: #c2f594;
+  color: #152f22;
+  border: 0;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 0 21px;
+  min-height: 54px;
+  gap: 11px;
+  border-radius: 10px;
+}
+.showcase button svg:last-child {
+  margin-left: 14px;
+}
+.showcase button:hover:not(:disabled) {
+  background: #d6ffb3;
+}
+.poster {
+  position: absolute;
+  height: 96%;
+  width: 53%;
+  right: 4%;
+  top: 3%;
+  display: grid;
+  place-items: center;
+}
+.poster::before,
+.drive::before {
+  content: '';
+  position: absolute;
+  inset: 65% 7% 0;
+  background: radial-gradient(ellipse, #000c 10%, transparent 69%);
+  transform: rotate(5deg);
+}
+.poster img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.model-tag {
+  position: absolute;
+  right: 24px;
+  bottom: 19px;
+  color: #eef3f3;
+  font: 600 13px monospace;
+  letter-spacing: 0.04em;
+}
+.model-tag i {
+  width: 4px;
+  height: 4px;
+  border-radius: 100%;
+  background: #c2f594;
+}
+@media (max-width: 850px) {
+  .showcase {
+    display: block;
+  }
+  .hero-copy {
+    padding: 26px 23px 0;
+  }
+  .showcase p {
+    max-width: 425px;
+  }
+  .showcase h1 {
+    font-size: clamp(36px, 11.5vw, 58px);
+  }
+  .showcase button {
+    margin-top: 18px;
+    min-height: 48px;
+  }
+  .poster {
+    position: relative;
+    width: 100%;
+    right: 0;
+    height: clamp(220px, 64vw, 305px);
+    margin: 8px 0 26px;
+  }
+  .floor {
+    top: 40%;
+    mask-image: none;
+  }
+  .model-tag {
+    font-size: 11px;
+    bottom: 12px;
+    right: 16px;
+  }
+}
+.field-pass {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 20;
+  background: #ffeac3;
+  animation: pass 1.16s linear both;
+}
+.sun {
+  position: absolute;
+  right: 19%;
+  top: 9%;
+  width: 15vmin;
+  aspect-ratio: 1;
+  background: #fffae3;
+  border-radius: 50%;
+}
+.land {
+  position: absolute;
+  left: 0;
+  width: 135%;
+  height: 100%;
+  animation: pan 1.16s linear both;
+}
+.drive {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88vw, 83vh);
+  aspect-ratio: 1.5;
+  transform-origin: 62% 54%;
+  animation: approach 1.16s linear both;
+}
+.drive::before {
+  inset: 87% 0 -10%;
+  transform: none;
+}
+.drive img {
+  position: absolute;
+  width: 100%;
+}
+.drive .rear,
+.drive .front {
+  animation: roll 0.88s linear both;
+}
+.drive .rear {
+  width: 35%;
+  left: 9.8333%;
+  top: 48.75%;
+  --turn: 480deg;
+}
+.drive .front {
+  width: 24.15%;
+  left: 64.0917%;
+  top: 64.6375%;
+  --turn: 696deg;
+}
+@keyframes roll {
+  to {
+    transform: rotate(var(--turn));
+  }
+}
+@keyframes pan {
+  to {
+    transform: translateX(-25%);
+  }
+}
+@keyframes approach {
+  from {
+    transform: translate(calc(-50vw - 98%), -50%) scale(0.61);
+  }
+  37% {
+    transform: translate(-66%, -50%) scale(0.92);
+    animation-timing-function: cubic-bezier(0.55, 0.03, 0.87, 0.46);
+  }
+  71% {
+    transform: translate(-62%, -54%) scale(12);
+  }
+  to {
+    transform: translate(-52%, -54%) scale(17);
+  }
+}
+@keyframes pass {
+  0%,
+  73% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (orientation: portrait) {
+  .drive {
+    width: 96vw;
+  }
+  @keyframes approach {
+    from {
+      transform: translate(-145%, -40%) scale(0.8);
+    }
+    37% {
+      transform: translate(-66%, -44%) scale(1.05);
+      animation-timing-function: ease-in;
+    }
+    71% {
+      transform: translate(-62%, -54%) scale(23);
+    }
+    to {
+      transform: translate(-52%, -54%) scale(26);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-pass {
+    display: none;
+  }
+}

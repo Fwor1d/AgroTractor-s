@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { kirovets } from './kirovets.js';
 import { tractor } from './tractor.js';
 
 function expo(t) {
@@ -7,7 +8,7 @@ function expo(t) {
   return t < 0.5 ? 2 ** (20 * t - 11) : 1 - 2 ** (9 - 20 * t);
 }
 
-export function mount(canvas, { hover, pick, fail }) {
+export function mount(canvas, { hover, pick, fail, exterior }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
   const scene = new T.Scene();
   const camera = new T.OrthographicCamera(-4, 4, 3, -3, 0.1, 80);
@@ -17,7 +18,7 @@ export function mount(canvas, { hover, pick, fail }) {
   controls.maxZoom = 4;
   controls.maxPolarAngle = Math.PI * 0.493;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const model = tractor();
+  const model = exterior ? kirovets() : tractor();
   scene.add(model.root, new T.HemisphereLight(0xf2faff, 0xcbd7ff, 1.64));
   for (const [x, y, z, power] of [
     [4, 7, 3, 2.12],
@@ -31,7 +32,7 @@ export function mount(canvas, { hover, pick, fail }) {
   grid.material.transparent = true;
   grid.material.opacity = 0.12;
   scene.add(grid);
-  scene.fog = new T.Fog(0x1c2934, 15, 26);
+  scene.fog = new T.Fog(0x1b2529, 15, 26);
   const shadow = document.createElement('canvas');
   shadow.width = shadow.height = 128;
   const ctx = shadow.getContext('2d');
@@ -57,41 +58,49 @@ export function mount(canvas, { hover, pick, fail }) {
   }
 
   // All offsets are measured from the assembled pose, including on reversal.
-  const moves = [
-    [model.grille, 350, 2.42, 0, -0.52],
-    [model.radiator, 500, 1.32, 0.29, -0.23],
-    [model.belt, 650, 1.55, 1.04, 1.32],
-    [model.filter, 790, 0.24, 0.63, 1.09],
-    [model.battery, 880, 0.1, 0.54, 1.22],
-  ].map(([node, start, ...delta]) => ({
-    node,
-    start,
-    base: node.position.clone(),
-    offset: new T.Vector3(...delta),
-  }));
+  const moves = exterior
+    ? []
+    : [
+        [model.grille, 350, 2.42, 0, -0.52],
+        [model.radiator, 500, 1.32, 0.29, -0.23],
+        [model.belt, 650, 1.55, 1.04, 1.32],
+        [model.filter, 790, 0.24, 0.63, 1.09],
+        [model.battery, 880, 0.1, 0.54, 1.22],
+      ].map(([node, start, ...delta]) => ({
+        node,
+        start,
+        base: node.position.clone(),
+        offset: new T.Vector3(...delta),
+      }));
   const duration = 1450;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let time = 0,
     goal = 0,
     last = 0,
     frame = 0,
-    selected = '',
+    selected = null,
     over = '',
     down;
+  let flight = 0,
+    pending = null;
   const direction = new T.Vector3(8, 4.65, 11).normalize().multiplyScalar(14);
   const draw = () => renderer.render(scene, camera);
-  function frameModel(reset = false) {
+  const center = (t) =>
+    exterior ? new T.Vector3(0, 1.79, 0) : new T.Vector3(0.07 + t * 0.91, 1.31 + t * 0.36, 0);
+  function frameModel(reset = false, preserveTarget = false) {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
     const t = expo(time / duration);
-    const half = Math.max(2.66 + t * 0.19, ((3.34 + 1.06 * t) * h) / w);
+    const half = exterior ? Math.max(3.21, (4.2 * h) / w) : Math.max(2.66 + t * 0.19, ((3.34 + 1.06 * t) * h) / w);
     camera.top = half;
     camera.bottom = -half;
     camera.right = (half * w) / h;
     camera.left = -camera.right;
-    const target = new T.Vector3(0.07 + t * 0.91, 1.31 + t * 0.36, 0);
-    camera.position.sub(controls.target).add(target);
-    controls.target.copy(target);
+    const target = center(t);
+    if (!preserveTarget) {
+      camera.position.sub(controls.target).add(target);
+      controls.target.copy(target);
+    }
     if (reset) {
       camera.position.copy(target).add(direction);
       camera.zoom = 1;
@@ -101,14 +110,18 @@ export function mount(canvas, { hover, pick, fail }) {
     draw();
   }
   function resize() {
+    const size = renderer.getSize(new T.Vector2());
+    if (size.x === canvas.clientWidth && size.y === canvas.clientHeight) return;
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
-    frameModel();
+    frameModel(false, true);
   }
-  resize();
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
   frameModel(true);
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
-  controls.addEventListener('change', draw);
+  controls.addEventListener('change', () => {
+    if (!frame && !flight) draw();
+  });
 
   const meshes = [];
   model.root.traverse((m) => {
@@ -125,6 +138,58 @@ export function mount(canvas, { hover, pick, fail }) {
     }
     draw();
   }
+  // Camera moves start only once the assemblies are at rest.
+  function focus(id) {
+    pending = id;
+    if (frame) return;
+    pending = null;
+    point(null);
+    cancelAnimationFrame(flight);
+    const expanded = time / duration;
+    const target = center(expanded);
+    const offset = direction.clone();
+    let zoom = 1;
+    if (id === 'tire') {
+      target.set(1.57, 0.69, 0.96);
+      offset.set(4, 2, 12);
+      zoom = 1.85;
+    } else if (id && id !== 'overview' && id !== 'hood') {
+      const node = model.root.children.find((child) => child.userData.part === id);
+      if (!node) return;
+      target.copy(node.position);
+      if (id === 'engine') offset.set(5, 2, 12);
+      else if (id === 'pivot') offset.set(-2, 1, 12);
+      else if (id === 'nose') offset.set(12, 3, 6);
+      else if (id === 'radiator') offset.set(8, 4, -10);
+      else if (id === 'belt') offset.set(12, 3, 6);
+      else offset.set(5, 4, 12);
+      zoom = exterior ? 1.78 : id === 'engine' ? 1.85 : 2.6;
+    }
+    const start = performance.now();
+    const origin = controls.target.clone();
+    const from = new T.Spherical().setFromVector3(camera.position.clone().sub(origin));
+    const to = new T.Spherical().setFromVector3(offset);
+    const angle = Math.atan2(Math.sin(to.theta - from.theta), Math.cos(to.theta - from.theta));
+    const initialZoom = camera.zoom;
+    function tick(now) {
+      const t = reduced.matches ? 1 : T.MathUtils.smoothstep(now - start, 0, 570);
+      controls.target.lerpVectors(origin, target, t);
+      camera.position
+        .setFromSphericalCoords(14, T.MathUtils.lerp(from.phi, to.phi, t), from.theta + angle * t)
+        .add(controls.target);
+      camera.zoom = T.MathUtils.lerp(initialZoom, zoom, t);
+      camera.updateProjectionMatrix();
+      controls.update();
+      draw();
+      flight = t < 1 ? requestAnimationFrame(tick) : 0;
+    }
+    tick(start);
+  }
+  function stopFlight() {
+    cancelAnimationFrame(flight);
+    flight = 0;
+  }
+  controls.addEventListener('start', stopFlight);
   function animate(now) {
     const step = Math.max(0, now - last);
     last = now;
@@ -137,6 +202,7 @@ export function mount(canvas, { hover, pick, fail }) {
     controls.enabled = time === goal;
     frameModel();
     frame = time === goal ? 0 : requestAnimationFrame(animate);
+    if (!frame && pending) focus(pending);
   }
   const ray = new T.Raycaster();
   function hit(e) {
@@ -188,26 +254,27 @@ export function mount(canvas, { hover, pick, fail }) {
   };
   for (const [name, fn] of Object.entries(events)) canvas.addEventListener(name, fn);
   return {
-    reset() {
-      frameModel(true);
-    },
+    focus,
     select(id) {
+      if (selected === id) return;
       selected = id;
       highlight();
     },
     open(value) {
+      if (exterior) return;
       goal = value ? duration : 0;
       if (frame || time === goal) return;
-      if (camera.zoom > 1) {
-        camera.zoom = 1;
-        camera.updateProjectionMatrix();
-      }
+      pending = null;
+      stopFlight();
+      frameModel(true);
       point(null);
       last = performance.now();
       frame = requestAnimationFrame(animate);
     },
     dispose() {
       cancelAnimationFrame(frame);
+      stopFlight();
+      controls.removeEventListener('start', stopFlight);
       observer.disconnect();
       controls.dispose();
       for (const [name, fn] of Object.entries(events)) canvas.removeEventListener(name, fn);
@@ -217,6 +284,7 @@ export function mount(canvas, { hover, pick, fail }) {
         m.material?.dispose();
       });
       renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 }

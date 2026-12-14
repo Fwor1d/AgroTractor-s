@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { api } from './api.js';
 import { demoMode, resetDemo, simulateNextSignal } from './demo.js';
+import '@fontsource-variable/manrope';
 import './style.css';
+import { Showcase, FieldPass } from './Showcase.jsx';
 import Inspection from './inspection/Inspection.jsx';
-import { Tractor, Box, RefreshCw, ChevronLeft, RotateCcw, Activity, CirclePause, RadioTower, Warehouse, Github } from 'lucide-react';
+import { Search, ArrowUpDown, LayoutGrid, Tractor, Box, RefreshCw, ChevronLeft, RotateCcw, Activity, CirclePause, RadioTower, Warehouse, Github } from 'lucide-react';
 
 const kinds = { tractor: 'Трактор', harvester: 'Комбайн', other: 'Другая техника' };
 const actions = {
@@ -24,7 +26,7 @@ function Alert({ message }) {
 }
 
 function Brand() {
-  return <div className="brand"><span className="brand-mark" aria-hidden="true"><Tractor size={26}/></span>{demoMode ? 'Агро Трактор' : 'АгроТракторс'}</div>;
+  return <div className="brand"><span className="brand-mark" aria-hidden="true"><Tractor size={26}/></span>Агро Трактор</div>;
 }
 
 function Login({ onLogin, initialError }) {
@@ -74,44 +76,38 @@ function Status({ unit }) {
   return <span className={'status ' + state}><i aria-hidden="true" />{stateNames[state]}</span>;
 }
 
-function FleetList({ stats, catalog, busy, error, filters, setFilters, onOpen, onCreate, onRefresh, manager }) {
-  const inspection = demoMode && catalog?.results.find(unit => unit.inventory_code === 'TR-03');
+function FleetList({ featured, stats, catalog, busy, error, filters, setFilters, onOpen, onCreate, onRefresh, manager }) {
   const icons = {total: Warehouse, working: Activity, idle: CirclePause, stale: RadioTower};
   function change(event) {
     const { name, value } = event.target;
     setFilters({ ...filters, [name]: value, page: 1 });
   }
   return <>
-    <div className="page-heading">
-      <div><h1>Парк техники</h1><p className="muted">Текущее состояние машин и причины простоя</p></div>
-      <div className="button-row">
-        <button onClick={onRefresh}><RefreshCw size={16}/>Обновить</button>
-        {manager && !demoMode && <button className="primary" onClick={onCreate}>Добавить машину</button>}
-      </div>
-    </div>
-    {inspection && <aside className="demo-banner">
-      <div><strong>МТЗ 1221 · TR-03</strong><p>Откройте капот и проверьте износ деталей. Изменения в демо сохраняются до перезагрузки.</p></div>
-      <button className="primary" onClick={() => onOpen(inspection.id)}><Box size={20}/>3D-осмотр</button>
-    </aside>}
+    {demoMode && <Showcase unit={featured} onEnter={onOpen}/>}
     <div className="metrics" aria-label="Сводка по парку">
       {[['total', 'Всего машин'], ['working', 'В работе'], ['idle', 'Простаивает'], ['stale', 'Нет свежих данных']].map(([key, label]) =>
         <div className={'metric ' + key} key={key}><i>{React.createElement(icons[key], {size:22})}</i><span>{label}</span><strong>{stats?.[key] ?? '—'}</strong></div>
       )}
     </div>
-    <section className="panel catalog">
+    <div className="catalog-heading">
+      <h2>Парк техники</h2>
       <div className="toolbar">
-        <label>Поиск<input type="search" name="search" value={filters.search} onChange={change} placeholder="Название или код" /></label>
-        <label>Тип<select name="kind" value={filters.kind} onChange={change}>
+        <label><Search size={18}/><input aria-label="Поиск" type="search" name="search" value={filters.search} onChange={change} placeholder="Поиск по названию или коду" /></label>
+        <label><LayoutGrid size={17}/><select aria-label="Тип" name="kind" value={filters.kind} onChange={change}>
           <option value="">Вся техника</option>
           {Object.entries(kinds).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
         </select></label>
-        <label>Сортировка<select name="ordering" value={filters.ordering} onChange={change}>
+        <label><ArrowUpDown size={18}/><select aria-label="Сортировка" name="ordering" value={filters.ordering} onChange={change}>
           <option value="inventory_code">По коду</option>
           <option value="manufactured_year">Сначала старые</option>
           <option value="-manufactured_year">Сначала новые</option>
           <option value="next_diagnostic_on">По сроку диагностики</option>
         </select></label>
+        <button title="Обновить" aria-label="Обновить" onClick={onRefresh}><RefreshCw size={17}/></button>
+        {manager && !demoMode && <button className="primary" onClick={onCreate}>Добавить машину</button>}
       </div>
+    </div>
+    <section className="panel catalog">
       <Alert message={error} />
       {busy && <p className="subtle-text" role="status">Обновляем список…</p>}
       {catalog?.results.length === 0 && !busy && <p className="subtle-text">По этому запросу машин нет.</p>}
@@ -119,12 +115,12 @@ function FleetList({ stats, catalog, busy, error, filters, setFilters, onOpen, o
         <table>
           <thead><tr><th>Машина</th><th>Состояние</th><th>Топливо</th><th>Простой за 30 дней</th><th>Рекомендация</th>{demoMode && <th>Осмотр</th>}</tr></thead>
           <tbody>{catalog.results.map((unit) => <tr key={unit.id}>
-            <td><button className="text-button" onClick={() => onOpen(unit.id)}>{unit.name}</button><small>{unit.inventory_code} · {kinds[unit.kind]}</small></td>
+            <td><div className="machine"><span className="machine-icon"><Tractor size={23}/></span><div><button className="text-button" onClick={() => onOpen(unit.id)}>{unit.name}</button><small>{unit.inventory_code} · {kinds[unit.kind]}</small></div></div></td>
             <td><Status unit={unit} /></td>
-            <td>{unit.telemetry ? unit.telemetry.fuel_percent + ' %' : '—'}</td>
+            <td>{unit.telemetry ? <span className="fuel">{unit.telemetry.fuel_percent} %<meter min="0" max="100" value={unit.telemetry.fuel_percent}/></span> : '—'}</td>
             <td>{number.format(unit.recommendation.downtime_hours)} ч</td>
             <td><span className={'action ' + unit.recommendation.action}>{actions[unit.recommendation.action]}</span></td>
-            {demoMode && <td>{unit.inventory_code === 'TR-03' && <button className="primary inspect-link" onClick={() => onOpen(unit.id)}><Box size={18}/>3D-осмотр</button>}</td>}
+            {demoMode && <td>{['TR-02', 'TR-03'].includes(unit.inventory_code) && <button className="primary inspect-link" onClick={() => onOpen(unit.id)}><Box size={18}/>3D-осмотр</button>}</td>}
           </tr>)}</tbody>
         </table>
       </div>}
@@ -161,7 +157,7 @@ function History({ id, type, refresh }) {
   </section>;
 }
 
-function MachineDetails({ unit, error, onBack, onEdit, onRefresh, manager, refresh }) {
+function MachineDetails({ finish, unit, error, onBack, onEdit, onRefresh, manager, refresh }) {
   const [comment, setComment] = useState('');
   const [problem, setProblem] = useState('');
   const [message, setMessage] = useState('');
@@ -194,7 +190,7 @@ function MachineDetails({ unit, error, onBack, onEdit, onRefresh, manager, refre
       <div className="page-heading"><div><h1>{unit.name}</h1><p className="muted">{unit.inventory_code} · {kinds[unit.kind]} · {unit.manufactured_year} г.</p></div>
         <div className="button-row"><button onClick={onRefresh}><RefreshCw size={16}/>Обновить</button>{manager && !demoMode && <button onClick={onEdit}>Редактировать</button>}</div>
       </div>
-      {demoMode && unit.inventory_code === 'TR-03' && <Inspection />}
+      {demoMode && ['TR-02', 'TR-03'].includes(unit.inventory_code) && <Inspection exterior={unit.inventory_code === 'TR-02'} onFail={finish} />}
       <div className="detail-grid">
         <section className="panel box">
           <h2>Показания датчика</h2>
@@ -295,6 +291,9 @@ function Fleet({ user, onExit }) {
   const [edit, setEdit] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [catalog, setCatalog] = useState(null);
+  const [featured, setFeatured] = useState(null);
+  const [intro, setIntro] = useState(false);
+  const finish = React.useCallback(() => setIntro(false), []);
   const [stats, setStats] = useState(null);
   const [unit, setUnit] = useState(null);
   const [listBusy, setListBusy] = useState(false);
@@ -327,6 +326,10 @@ function Fleet({ user, onExit }) {
       Promise.all([api('/machines/?' + params, { signal: abort.signal }), api('/overview/', { signal: abort.signal })])
         .then(([catalog, stats]) => {
           setCatalog(catalog);
+          if (demoMode) {
+            const mtz = catalog.results.find(unit => unit.inventory_code === 'TR-03');
+            if (mtz) setFeatured(mtz);
+          }
           setStats(stats);
           setListBusy(false);
         })
@@ -356,8 +359,11 @@ function Fleet({ user, onExit }) {
     return () => abort.abort();
   }, [selection, edit, refresh]);
 
-  function open(id) {
-    setUnit(null);
+  function open(id, animate = false) {
+    if (intro) return;
+    setIntro(animate);
+    window.scrollTo(0, 0);
+    setUnit(animate ? featured : null);
     setDetailError('');
     setSelection(id);
     setEdit(false);
@@ -371,15 +377,17 @@ function Fleet({ user, onExit }) {
     }
   }
   return <>
-    <header><div className="header-inner"><Brand /><div className="identity">{demoMode && <a href="https://github.com/Fwor1d/AgroTractor-s" aria-label="Код и документация"><Github size={21}/></a>}<span>{user.username} <small>{manager ? 'Диспетчер' : 'Наблюдатель'}</small></span>{demoMode
-      ? <button onClick={() => { resetDemo(); open(null); reload(); }}><RotateCcw size={16}/>Сбросить демо</button>
+    {intro && <FieldPass finish={finish}/>}
+    <header inert={intro}><div className="header-inner"><Brand /><button className="nav-park" onClick={() => open(null)}><LayoutGrid size={17}/>Парк техники</button>
+      <div className="identity">{demoMode && <a href="https://github.com/Fwor1d/AgroTractor-s" aria-label="Код и документация"><Github size={21}/></a>}<span>{user.username} <small>{manager ? 'Диспетчер' : 'Наблюдатель'}</small></span>{demoMode
+      ? <button aria-label="Сбросить демо" onClick={() => { resetDemo(); open(null); reload(); }}><RotateCcw size={16}/><span>Сбросить демо</span></button>
       : <button onClick={exit}>Выйти</button>}</div></div></header>
-    <main className="workspace">
+    <main className="workspace" inert={intro}>
       <Alert message={exitError} />
       {edit ? <EditMachine unit={selection ? unit : null} onCancel={() => setEdit(false)} onSaved={(id) => { open(id); reload(); }} onDeleted={() => { open(null); reload(); }} />
-        : selection ? <MachineDetails key={selection} unit={unit} error={detailError} onBack={() => open(null)}
+        : selection ? <MachineDetails finish={finish} key={selection} unit={unit} error={detailError} onBack={() => open(null)}
           onEdit={() => setEdit(true)} onRefresh={reload} manager={manager} refresh={refresh} />
-        : <FleetList stats={stats} catalog={catalog} busy={listBusy} error={listError} filters={filters}
+        : <FleetList featured={featured} stats={stats} catalog={catalog} busy={listBusy} error={listError} filters={filters}
           setFilters={setFilters} onOpen={open} onRefresh={reload} onCreate={() => setEdit(true)} manager={manager} />}
     </main>
   </>;
