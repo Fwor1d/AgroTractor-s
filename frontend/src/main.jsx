@@ -5,8 +5,9 @@ import { demoMode, resetDemo, simulateNextSignal } from './demo.js';
 import '@fontsource-variable/manrope';
 import './style.css';
 import { Showcase, FieldPass } from './Showcase.jsx';
+import FarmMap from './farm/FarmMap.jsx';
 import Inspection from './inspection/Inspection.jsx';
-import { Search, ArrowUpDown, LayoutGrid, Tractor, Box, RefreshCw, ChevronLeft, RotateCcw, Activity, CirclePause, RadioTower, Warehouse, Github } from 'lucide-react';
+import { Map as MapIcon, Search, ArrowUpDown, LayoutGrid, Tractor, Box, RefreshCw, ChevronLeft, RotateCcw, Activity, CirclePause, RadioTower, Warehouse, Github } from 'lucide-react';
 
 const kinds = { tractor: 'Трактор', harvester: 'Комбайн', other: 'Другая техника' };
 const actions = {
@@ -157,7 +158,7 @@ function History({ id, type, refresh }) {
   </section>;
 }
 
-function MachineDetails({ finish, unit, error, onBack, onEdit, onRefresh, manager, refresh }) {
+function MachineDetails({ backLabel, finish, unit, error, onBack, onEdit, onRefresh, manager, refresh }) {
   const [comment, setComment] = useState('');
   const [problem, setProblem] = useState('');
   const [message, setMessage] = useState('');
@@ -183,7 +184,7 @@ function MachineDetails({ finish, unit, error, onBack, onEdit, onRefresh, manage
     }
   }
   return <>
-    <button className="back" onClick={onBack}><ChevronLeft size={19}/>Парк техники</button>
+    <button className="back" onClick={onBack}><ChevronLeft size={19}/>{backLabel}</button>
     <Alert message={error} />
     {!unit && !error && <p role="status">Загрузка карточки…</p>}
     {unit && <>
@@ -286,6 +287,7 @@ function EditMachine({ unit, onCancel, onSaved, onDeleted }) {
 }
 
 function Fleet({ user, onExit }) {
+  const [mapActive, setMapActive] = useState(() => window.location.hash === '#farm');
   const [filters, setFilters] = useState({ search: '', kind: '', ordering: 'inventory_code', page: 1 });
   const [selection, setSelection] = useState(null);
   const [edit, setEdit] = useState(false);
@@ -317,7 +319,7 @@ function Fleet({ user, onExit }) {
   }, [edit]);
 
   useEffect(() => {
-    if (selection || edit) return;
+    if (mapActive || selection || edit) return;
     const abort = new AbortController();
     setListBusy(true);
     setListError('');
@@ -347,7 +349,7 @@ function Fleet({ user, onExit }) {
       clearTimeout(timer);
       abort.abort();
     };
-  }, [filters, refresh, selection, edit]);
+  }, [filters, refresh, selection, edit, mapActive]);
 
   useEffect(() => {
     if (!selection || edit) return;
@@ -368,6 +370,13 @@ function Fleet({ user, onExit }) {
     setSelection(id);
     setEdit(false);
   }
+  function navigate(map) {
+    const url = new URL(window.location.href);
+    url.hash = map ? 'farm' : '';
+    window.history.replaceState(window.history.state, '', url);
+    setMapActive(map);
+    open(null);
+  }
   async function exit() {
     try {
       await api('/logout/', { method: 'POST' });
@@ -378,16 +387,20 @@ function Fleet({ user, onExit }) {
   }
   return <>
     {intro && <FieldPass finish={finish}/>}
-    <header inert={intro}><div className="header-inner"><Brand /><button className="nav-park" onClick={() => open(null)}><LayoutGrid size={17}/>Парк техники</button>
+    <header inert={intro}><div className="header-inner"><Brand /><nav className="fleet-nav" aria-label="Разделы">
+        <button aria-current={!mapActive ? 'page' : undefined} onClick={() => navigate(false)}><LayoutGrid size={17}/>Парк техники</button>
+        <button aria-current={mapActive ? 'page' : undefined} onClick={() => navigate(true)}><MapIcon size={18}/>Карта хозяйства</button>
+      </nav>
       <div className="identity">{demoMode && <a href="https://github.com/Fwor1d/AgroTractor-s" aria-label="Код и документация"><Github size={21}/></a>}<span>{user.username} <small>{manager ? 'Диспетчер' : 'Наблюдатель'}</small></span>{demoMode
-      ? <button aria-label="Сбросить демо" onClick={() => { resetDemo(); open(null); reload(); }}><RotateCcw size={16}/><span>Сбросить демо</span></button>
+      ? <button aria-label="Сбросить демо" onClick={() => { resetDemo(); navigate(false); reload(); }}><RotateCcw size={16}/><span>Сбросить демо</span></button>
       : <button onClick={exit}>Выйти</button>}</div></div></header>
     <main className="workspace" inert={intro}>
       <Alert message={exitError} />
+      {mapActive && <div hidden={!!selection}><FarmMap onOpen={open} active={!selection}/></div>}
       {edit ? <EditMachine unit={selection ? unit : null} onCancel={() => setEdit(false)} onSaved={(id) => { open(id); reload(); }} onDeleted={() => { open(null); reload(); }} />
-        : selection ? <MachineDetails finish={finish} key={selection} unit={unit} error={detailError} onBack={() => open(null)}
+        : selection ? <MachineDetails backLabel={mapActive ? 'Карта хозяйства' : 'Парк техники'} finish={finish} key={selection} unit={unit} error={detailError} onBack={() => open(null)}
           onEdit={() => setEdit(true)} onRefresh={reload} manager={manager} refresh={refresh} />
-        : <FleetList featured={featured} stats={stats} catalog={catalog} busy={listBusy} error={listError} filters={filters}
+        : !mapActive && <FleetList featured={featured} stats={stats} catalog={catalog} busy={listBusy} error={listError} filters={filters}
           setFilters={setFilters} onOpen={open} onRefresh={reload} onCreate={() => setEdit(true)} manager={manager} />}
     </main>
   </>;
